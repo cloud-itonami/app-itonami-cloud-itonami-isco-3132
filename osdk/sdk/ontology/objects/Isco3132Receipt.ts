@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TelemetryReading } from './TelemetryReading.js';
-import type { OperatorRecord } from './OperatorRecord.js';
+import type { Isco3132SchemeEntry } from './Isco3132SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,47 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AnomalyFlag {
+export namespace Isco3132Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'description'
-    | 'detectedAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'flagId'
     | 'governanceStatus'
-    | 'isResolved'
-    | 'operatorId'
-    | 'readingId'
-    | 'relatedSensorType'
-    | 'severity'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly raisingOperator: $SingleLinkAccessor<OperatorRecord>;
-    readonly sourceReading: $SingleLinkAccessor<TelemetryReading>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3132SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Description'
-     */
-    readonly description: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DetectedAt'
-     */
-    readonly detectedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -72,45 +64,45 @@ export namespace AnomalyFlag {
     /**
      *   property status: active
      *
-     *   display name: 'FlagId'
-     */
-    readonly flagId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsResolved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isResolved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'ReceiptId'
      */
-    readonly operatorId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ReadingId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly readingId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RelatedSensorType'
+     *   display name: 'RootCid'
      */
-    readonly relatedSensorType: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Severity'
+     *   display name: 'SchemeEntryId'
      */
-    readonly severity: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,38 +115,44 @@ export namespace AnomalyFlag {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AnomalyFlag, AnomalyFlag.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3132Receipt, Isco3132Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AnomalyFlag.Props = keyof AnomalyFlag.Props,
-  > = $Osdk.Instance<AnomalyFlag, OPTIONS, K>;
+    K extends keyof Isco3132Receipt.Props = keyof Isco3132Receipt.Props,
+  > = $Osdk.Instance<Isco3132Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AnomalyFlag.Props = keyof AnomalyFlag.Props,
+    K extends keyof Isco3132Receipt.Props = keyof Isco3132Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AnomalyFlag extends $ObjectTypeDefinition {
+export interface Isco3132Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AnomalyFlag';
-  primaryKeyApiName: 'flagId';
+  apiName: 'Isco3132Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AnomalyFlag.ObjectSet;
-    props: AnomalyFlag.Props;
-    linksType: AnomalyFlag.Links;
-    strictProps: AnomalyFlag.StrictProps;
-    requiredProps: 'flagId';
-    apiName: 'AnomalyFlag';
-    description: 'A flagged anomalous condition detected by the governor-gated actor during telemetry monitoring.';
-    displayName: 'Anomaly Flag';
+    objectSet: Isco3132Receipt.ObjectSet;
+    props: Isco3132Receipt.Props;
+    linksType: Isco3132Receipt.Links;
+    strictProps: Isco3132Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3132Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3132.';
+    displayName: 'ISCO-3132 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,37 +160,30 @@ export interface AnomalyFlag extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      raisingOperator: $ObjectMetadata.Link<OperatorRecord, false>;
-      sourceReading: $ObjectMetadata.Link<TelemetryReading, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco3132SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'flagId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Description'
-       */
-      description: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DetectedAt'
-       */
-      detectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,45 +199,45 @@ export interface AnomalyFlag extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FlagId'
-       */
-      flagId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsResolved'
+       *   display name: 'OntologyVerificationState'
        */
-      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'ReceiptId'
        */
-      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReadingId'
+       *   display name: 'RepositoryAnchorId'
        */
-      readingId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RelatedSensorType'
+       *   display name: 'RootCid'
        */
-      relatedSensorType: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Severity'
+       *   display name: 'SchemeEntryId'
        */
-      severity: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -259,22 +250,28 @@ export interface AnomalyFlag extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.AnomalyFlag';
+    rid: 'ri.Isco3132Receipt';
     status: 'ACTIVE';
-    titleProperty: 'flagId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AnomalyFlag = {
+export const Isco3132Receipt = {
   type: 'object',
-  apiName: 'AnomalyFlag',
+  apiName: 'Isco3132Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'flagId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AnomalyFlag',
+    rid: 'ri.Isco3132Receipt',
   },
-} satisfies AnomalyFlag & { internalDoNotUseMetadata: { rid: string } } as AnomalyFlag;
+} satisfies Isco3132Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3132Receipt;
