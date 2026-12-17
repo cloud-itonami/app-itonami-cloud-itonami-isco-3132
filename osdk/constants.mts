@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-3132" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-313-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.treatmentplantopscoordination" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco3132" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco3132" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Incinerator & Water Treatment Plant Operations Coordination" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for back-office coordination of ISCO-08 3132 plant operations: telemetry monitoring, maintenance scheduling, anomaly flagging, and governor-gated actor oversight for incinerator and water tre" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/treatment-plant-ops-coordination-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-3132 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-3132: cloud-itonami-isco-3132" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco3132ToRepositoryAnchor",
+    "fromObject": "Isco3132SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco3132ToCanonicalParent",
+    "fromObject": "Isco3132SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-3132-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "TreatmentPlant": "plantId",
-  "TelemetryReading": "readingId",
-  "MaintenanceSchedule": "scheduleId",
-  "AnomalyFlag": "flagId",
-  "GovernorPolicy": "policyId",
-  "OperatorRecord": "operatorId"
+  "Isco3132SchemeEntry": "schemeEntryId",
+  "Isco3132ConceptNode": "conceptNodeId",
+  "Isco3132CrosswalkEdge": "crosswalkEdgeId",
+  "Isco3132Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "flag-anomalous-reading": {
-    "objectType": "AnomalyFlag",
-    "primaryKey": "flagId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco3132SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "schedule-maintenance-task": {
-    "objectType": "MaintenanceSchedule",
-    "primaryKey": "scheduleId"
+  "register-concept-node": {
+    "objectType": "Isco3132ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "resolve-anomaly-flag": {
-    "objectType": "AnomalyFlag",
-    "primaryKey": "flagId"
-  },
-  "update-plant-status": {
-    "objectType": "TreatmentPlant",
-    "primaryKey": "plantId"
-  },
-  "activate-governor-policy": {
-    "objectType": "GovernorPolicy",
-    "primaryKey": "policyId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco3132CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
